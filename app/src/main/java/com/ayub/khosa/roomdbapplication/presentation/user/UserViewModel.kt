@@ -10,12 +10,13 @@ import androidx.lifecycle.viewModelScope
 import com.ayub.khosa.roomdbapplication.data.UserRepository
 import com.ayub.khosa.roomdbapplication.data.local.model.User
 import com.ayub.khosa.roomdbapplication.utils.PrintLogs
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 
-
+@HiltViewModel
 class UserViewModel @Inject constructor(
     private val repository: UserRepository
 ) : ViewModel() {
@@ -35,14 +36,14 @@ class UserViewModel @Inject constructor(
 
     fun addUser(user: User) {
         viewModelScope.launch(Dispatchers.IO) {
-            repository.insert(user)
+            repository.insertUserData(user)
             getAllUsers()
         }
     }
 
     fun deleteUser(user: User) {
         viewModelScope.launch(Dispatchers.IO) {
-            repository.delete(user)
+            repository.deleteUserData(user)
             getAllUsers()
         }
 
@@ -66,7 +67,7 @@ class UserViewModel @Inject constructor(
 
     fun updateUser(user: User) {
         viewModelScope.launch(Dispatchers.IO) {
-            repository.update(user)
+            repository.updateUserData(user)
             getAllUsers()
         }
     }

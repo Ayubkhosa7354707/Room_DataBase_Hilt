@@ -4,9 +4,11 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import com.ayub.khosa.roomdbapplication.data.local.model.User
 
 @Database(entities = [User::class], version = 1,exportSchema = false)
+@TypeConverters(Converters::class)
 abstract class UserDatabase : RoomDatabase() {
     abstract fun userDao(): UserDao
 
@@ -19,7 +21,8 @@ abstract class UserDatabase : RoomDatabase() {
                     INSTANCE = Room.databaseBuilder(
                         context.applicationContext,
                         UserDatabase::class.java, "user_db.db"
-                    ).allowMainThreadQueries()
+                    ).fallbackToDestructiveMigration()
+                        .allowMainThreadQueries()
                         .build()
                 }
             }

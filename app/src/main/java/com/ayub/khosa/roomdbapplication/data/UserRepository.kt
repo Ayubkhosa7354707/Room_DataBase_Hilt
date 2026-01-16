@@ -8,16 +8,11 @@ import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 
-class UserRepository @Inject constructor(
-    private val context: Context,
-) {
-    private val dao: UserDao = UserDatabase.getInstance(context)?.userDao()!!
+class UserRepository @Inject constructor(private val userDao: UserDao) {
+    suspend fun insertUserData(user: User) = userDao.insertUser(user)
+    suspend fun updateUserData(user: User) = userDao.updateUser(user)
 
-    val users: Flow<List<User>> = dao.getAllUsers()
+    suspend fun deleteUserData(user: User) = userDao.deleteUser(user)
+    val users: Flow<List<User>> = userDao.getAllUsers()
 
-    suspend fun insert(user: User) = dao.insertUser(user)
-
-    suspend fun update(user: User) = dao.updateUser(user)
-
-    suspend fun delete(user: User) = dao.deleteUser(user)
 }

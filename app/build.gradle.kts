@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("kotlin-kapt")
+    id("com.google.dagger.hilt.android") version "2.51.1" apply true
 }
 
 android {
@@ -29,11 +30,11 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "17"
     }
     buildFeatures {
         compose = true
@@ -58,10 +59,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-
-// Convertor
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-
     // Room
     implementation("androidx.room:room-ktx:2.6.1")
     implementation("androidx.room:room-runtime:2.6.1")
@@ -69,4 +66,18 @@ dependencies {
     kapt("androidx.room:room-compiler:2.6.1")
     annotationProcessor("androidx.room:room-compiler:2.6.1")
 
+
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // dagger hilt
+    implementation("com.google.dagger:hilt-android:2.51.1")
+
+    kapt("com.google.dagger:hilt-android-compiler:2.51.1")
+
+
+//    Inject ViewModel objects with Hilt
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+}
+hilt {
+    enableAggregatingTask = false
 }
